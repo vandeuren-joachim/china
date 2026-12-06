@@ -1,15 +1,35 @@
-import { TestBed } from '@angular/core/testing';
-import { Weather } from './weather';
+import { WeatherService } from './weather';
 
-describe('Weather', () => {
-  let service: Weather;
+describe('WeatherService', () => {
+  let service: WeatherService;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({});
-    service = TestBed.inject(Weather);
+    service = new WeatherService();
   });
 
-  it('should be created', () => {
-    expect(service).toBeTruthy();
+  it('loads current weather for the requested coordinates', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          current: {
+            temperature_2m: 18,
+            relative_humidity_2m: 62,
+            weather_code: 2,
+          },
+        }),
+      }),
+    );
+
+    await service.fetchWeather(51.5, -0.1);
+
+    expect(service.weather()).toEqual({
+      temperature_2m: 18,
+      relative_humidity_2m: 62,
+      weather_code: 2,
+    });
+    expect(service.error()).toBeNull();
+    vi.unstubAllGlobals();
   });
 });
