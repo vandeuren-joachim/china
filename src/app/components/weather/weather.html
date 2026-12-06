@@ -1,1 +1,24 @@
-<p>weather works!</p>
+@if (weatherData.loading()) {
+  <p>Loading weather...</p>
+} @else if (weatherData.error(); as error) {
+  <p>
+    @if (error.startsWith('Location error')) {
+      @switch (error.split(')')[0].split('(')[1]) {
+        @case ('2') {
+          Your device couldn't determine your location. Check Location Services and try again.
+        }
+        @default {
+          {{ error }}
+        }
+      }
+    } @else {
+      {{ error }}
+    }
+  </p>
+} @else if (weatherData.weather(); as weather) {
+  <h2>Weather ({{ getWeatherDescription(weather.weather_code) }}):</h2>
+  <h3>Temperature: {{ weather.temperature_2m }} °C</h3>
+  <h3>Humidity: {{ weather.relative_humidity_2m }}%</h3>
+} @else {
+  <p>Waiting for location...</p>
+}
