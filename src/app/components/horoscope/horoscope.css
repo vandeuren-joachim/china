@@ -26,8 +26,8 @@
   width: 100%;
   min-height: 45px;
   padding: 0 12px;
-  border: 1px solid #dfe4dc;
-  border-radius: 10px;
+  border: 1px solid #dedede;
+  border-radius: 4px;
   outline: none;
   background: #fff;
   color: var(--ink);
@@ -50,7 +50,7 @@
   margin-top: 12px;
   padding: 0 15px;
   border: 0;
-  border-radius: 10px;
+  border-radius: 4px;
   background: var(--green);
   color: #fff;
   cursor: pointer;
@@ -79,9 +79,9 @@
 .horoscope-result {
   margin-top: 18px;
   padding: 16px;
-  border: 1px solid #e7dece;
-  border-radius: 12px;
-  background: #fbf8f1;
+  border-left: 3px solid var(--green);
+  border-radius: 2px;
+  background: #f7f7f7;
 }
 
 .result-label {
@@ -101,7 +101,86 @@
 
 .result-reading {
   margin: 7px 0 0;
-  color: #676d64;
+  color: #666;
   font-size: 12px;
   line-height: 1.8;
+}
+
+.share-button {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 0 12px;
+  border: 1px solid var(--green);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--green);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.share-button:hover {
+  background: #f0fbf4;
+}
+
+.share-button span {
+  font-size: 16px;
+}
+
+.share-details {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 4px;
+  background: #f7f7f7;
+}
+
+.share-message {
+  margin: 0 0 8px;
+  color: var(--green-dark);
+  font-size: 12px;
+}
+
+.share-link-field {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+}
+
+.share-link-field input {
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  padding: 0 9px;
+  border: 1px solid #dedede;
+  border-radius: 4px;
+  background: #fff;
+  color: #666;
+  font-size: 11px;
+}
+
+.share-link-field a {
+  flex: 0 0 auto;
+  color: var(--green-dark);
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.share-link-field a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 420px) {
+  .share-link-field {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .share-link-field a {
+    align-self: flex-start;
+  }
 }

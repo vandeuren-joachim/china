@@ -1,0 +1,79 @@
+.share-page {
+  width: min(100%, 560px);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 0 16px 32px;
+  background: #f7f7f7;
+}
+
+.share-header {
+  display: flex;
+  min-height: 58px;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid #e8e8e8;
+  color: #191919;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.share-brand-mark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 7px;
+  background: var(--green);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 18px;
+}
+
+.share-card {
+  margin-top: 18px;
+  padding: 24px 20px;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.share-eyebrow {
+  margin: 0 0 10px;
+  color: #888;
+  font-size: 12px;
+}
+
+.share-card h1 {
+  margin: 0;
+  color: var(--green-dark);
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.share-card h1 span {
+  color: #191919;
+}
+
+.share-reading,
+.share-error p {
+  margin: 12px 0 0;
+  color: #666;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.share-home-link {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 14px;
+  border-radius: 4px;
+  background: var(--green);
+  color: #fff;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.share-home-link:hover {
+  background: var(--green-dark);
+}

@@ -1,5 +1,5 @@
 <div class="birthday-field">
-  <label for="birthday">你的出生日期 <span>YOUR BIRTHDAY</span></label>
+  <label for="birthday">你的出生日期 <span>选择日期</span></label>
   <input #birthday id="birthday" type="date" min="2000-01-01" max="2035-12-31" />
 </div>
 
@@ -13,17 +13,23 @@
 
 @if (horoscope.result(); as result) {
   <div class="horoscope-result">
-    <p class="result-label">YOUR ZODIAC READING</p>
+    <p class="result-label">生肖解读</p>
     <h2>
       {{ result.element }} <span>{{ result.animal }}</span>
     </h2>
     <p class="result-reading">{{ result.reading }}</p>
   </div>
-  <button type="button" (click)="createShareLink()">Copy share link</button>
+  <button class="share-button" type="button" (click)="createShareLink()">
+    <span aria-hidden="true">↗</span> 复制分享链接
+  </button>
 
   @if (shareUrl(); as url) {
-    <p>{{ shareMessage() }}</p>
-    <input aria-label="Share link" [value]="url" readonly/>
-    <a [href]="url">Open the share page</a>
+    <div class="share-details">
+      <p class="share-message" role="status">{{ shareMessage() }}</p>
+      <div class="share-link-field">
+        <input class="share-url" aria-label="分享链接" [value]="url" readonly/>
+        <a [href]="url" aria-label="打开分享页面">打开</a>
+      </div>
+    </div>
   }
 }

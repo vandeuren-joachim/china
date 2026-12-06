@@ -1,12 +1,21 @@
-<main>
-  <h1>生肖分享 · A zodiac reading</h1>
+<main class="share-page">
+  <header class="share-header">
+    <span class="share-brand-mark" aria-hidden="true">知</span>
+    <span>知时 · 生肖分享</span>
+  </header>
 
   @if (animal && element && reading) {
-    <h2>{{ element }} {{ animal }}</h2>
-    <p>{{ reading }}</p>
+    <section class="share-card">
+      <p class="share-eyebrow">你的生肖运势</p>
+      <h1>{{ element }} <span>{{ animal }}</span></h1>
+      <p class="share-reading">{{ reading }}</p>
+    </section>
   } @else {
-    <p>This share link is missing some reading details.</p>
+    <section class="share-card share-error">
+      <h1>暂时无法查看</h1>
+      <p>分享链接缺少生肖信息，请返回首页重新生成。</p>
+    </section>
   }
 
-  <a routerLink="/">Back home · Create your own reading</a>
+  <a class="share-home-link" routerLink="/">返回首页 · 查看自己的生肖</a>
 </main>

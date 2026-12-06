@@ -1,10 +1,10 @@
-<main class="page-shell">
+<main class="page-shell" id="home">
   <header class="topbar">
     <a class="brand" href="/" aria-label="知时首页">
       <span class="brand-mark" aria-hidden="true">知</span>
       <span class="brand-copy">
         <strong>知时</strong>
-        <small>ZHĪ SHÍ · DAILY ORIENT</small>
+        <small>每日生活指南</small>
       </span>
     </a>
     <span class="topbar-note"><span class="status-dot"></span> 每日好时光</span>
@@ -12,25 +12,15 @@
 
   <section class="welcome-card" aria-labelledby="welcome-title">
     <div class="welcome-copy">
-      <p class="eyebrow">A LITTLE WISDOM FOR TODAY</p>
+      <p class="eyebrow">今天 · 身边的天气与生肖</p>
       <h1 id="welcome-title">顺天时，<br><span>知自己的节奏。</span></h1>
       <p class="welcome-description">看一眼此刻的天气，也读一读属于你的生肖气韵。</p>
     </div>
-    <div class="welcome-art" aria-hidden="true">
-      <span class="sun-disc"></span>
-      <span class="art-character">福</span>
-      <span class="art-caption">天时 · 人和</span>
-    </div>
-    <span class="welcome-seal" aria-hidden="true">今日<br>宜知</span>
   </section>
 
   <section class="today-section" aria-labelledby="today-title">
     <div class="section-heading">
-      <div>
-        <p class="eyebrow">YOUR DAY, IN BALANCE</p>
-        <h2 id="today-title">今日一览 <span>Today at a glance</span></h2>
-      </div>
-      <span class="section-ornament" aria-hidden="true">✳</span>
+      <h2 id="today-title">今日</h2>
     </div>
 
     <div class="daily-grid">
@@ -38,35 +28,29 @@
         <div class="card-heading">
           <span class="card-icon time-icon" aria-hidden="true">时</span>
           <div>
-            <p class="card-kicker">LOCAL TIME</p>
+            <p class="card-kicker">本地时间</p>
             <h3>此时此刻</h3>
           </div>
         </div>
         <app-datetime/>
-        <p class="card-footnote">每一刻，都是新的开始。</p>
       </article>
 
       <article class="info-card weather-card">
         <div class="card-heading">
           <span class="card-icon weather-icon" aria-hidden="true">气</span>
           <div>
-            <p class="card-kicker">YOUR LOCAL SKY</p>
+            <p class="card-kicker">天气实况</p>
             <h3>今日天气</h3>
           </div>
         </div>
         <app-weather/>
-        <p class="card-footnote">顺应天气，也照顾好自己。</p>
       </article>
     </div>
   </section>
 
   <section class="zodiac-section" aria-labelledby="zodiac-title">
     <div class="section-heading">
-      <div>
-        <p class="eyebrow">YOUR BIRTHDAY, YOUR ELEMENT</p>
-        <h2 id="zodiac-title">生肖与五行 <span>Chinese zodiac</span></h2>
-      </div>
-      <span class="zodiac-year" aria-hidden="true">乙巳 · 五行</span>
+      <h2 id="zodiac-title">生肖与五行</h2>
     </div>
     <article class="zodiac-card">
       <div class="zodiac-intro">
@@ -83,9 +67,32 @@
     </article>
   </section>
 
-  <footer class="page-footer">
-    <span>心有所向，日子有光。</span>
-    <span class="footer-divider" aria-hidden="true">✦</span>
-    <span>愿你今日自在顺意</span>
-  </footer>
+  <footer class="page-footer">愿你今日自在顺意</footer>
+
+  <nav class="bottom-nav" aria-label="页面导航">
+    <a
+      href="#home"
+      (click)="selectTab('home')"
+      [attr.aria-current]="activeTab() === 'home' ? 'location' : null"
+    >
+      <span class="tab-icon" aria-hidden="true">⌂</span>
+      <span>首页</span>
+    </a>
+    <a
+      href="#today-title"
+      (click)="selectTab('today')"
+      [attr.aria-current]="activeTab() === 'today' ? 'location' : null"
+    >
+      <span class="tab-icon" aria-hidden="true">☁</span>
+      <span>今日</span>
+    </a>
+    <a
+      href="#zodiac-title"
+      (click)="selectTab('zodiac')"
+      [attr.aria-current]="activeTab() === 'zodiac' ? 'location' : null"
+    >
+      <span class="tab-icon" aria-hidden="true">☯</span>
+      <span>生肖</span>
+    </a>
+  </nav>
 </main>
