@@ -1,1 +1,14 @@
-<p>horoscope works!</p>
+<label for="sign">Choose your Chinese zodiac sign:</label>
+<select name="sign" id="sign" (change)="setSign($event)">
+  @for (sign of signs; track sign) {
+    <option [value]="sign">{{ sign }}</option>
+  }
+</select>
+
+<button type="button" (click)="generateReading()">Get today's reading</button>
+
+@if (reading(); as result) {
+  <p>
+    <strong>{{ selectedSign() }}:</strong> {{ result }}
+  </p>
+}
