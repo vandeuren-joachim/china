@@ -14,7 +14,16 @@
 @if (horoscope.result(); as result) {
   <div class="horoscope-result">
     <p class="result-label">YOUR ZODIAC READING</p>
-    <h2>{{ result.element }} <span>{{ result.animal }}</span></h2>
+    <h2>
+      {{ result.element }} <span>{{ result.animal }}</span>
+    </h2>
     <p class="result-reading">{{ result.reading }}</p>
   </div>
+  <button type="button" (click)="createShareLink()">Copy share link</button>
+
+  @if (shareUrl(); as url) {
+    <p>{{ shareMessage() }}</p>
+    <input aria-label="Share link" [value]="url" readonly/>
+    <a [href]="url">Open the share page</a>
+  }
 }

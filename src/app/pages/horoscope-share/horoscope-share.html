@@ -1,0 +1,12 @@
+<main>
+  <h1>生肖分享 · A zodiac reading</h1>
+
+  @if (animal && element && reading) {
+    <h2>{{ element }} {{ animal }}</h2>
+    <p>{{ reading }}</p>
+  } @else {
+    <p>This share link is missing some reading details.</p>
+  }
+
+  <a routerLink="/">Back home · Create your own reading</a>
+</main>
