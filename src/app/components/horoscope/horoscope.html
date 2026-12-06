@@ -1,14 +1,13 @@
-<label for="sign">Choose your Chinese zodiac sign:</label>
-<select name="sign" id="sign" (change)="setSign($event)">
-  @for (sign of signs; track sign) {
-    <option [value]="sign">{{ sign }}</option>
-  }
-</select>
+<label for="birthday">Your birthday</label>
+<input #birthday id="birthday" type="date" min="2000-01-01" max="2035-12-31" />
 
-<button type="button" (click)="generateReading()">Get today's reading</button>
+<button type="button" (click)="horoscope.calculate(birthday.value)">Find my zodiac</button>
 
-@if (reading(); as result) {
-  <p>
-    <strong>{{ selectedSign() }}:</strong> {{ result }}
-  </p>
+@if (horoscope.error(); as error) {
+  <p>{{ error }}</p>
+}
+
+@if (horoscope.result(); as result) {
+  <h2>{{ result.element }} {{ result.animal }}</h2>
+  <p>{{ result.reading }}</p>
 }
