@@ -1,6 +1,6 @@
 <div class="birthday-field">
   <label for="birthday">你的出生日期 <span>选择日期</span></label>
-  <input #birthday id="birthday" type="date" min="2000-01-01" max="2035-12-31" />
+  <input #birthday id="birthday" type="date" min="1904-01-01" max="2035-12-31" />
 </div>
 
 <button class="zodiac-button" type="button" (click)="horoscope.calculate(birthday.value)">
