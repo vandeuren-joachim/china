@@ -1,1 +1,190 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  color-scheme: light;
+  --font-body: 'DM Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-display: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+  --green: #277b58;
+  --green-dark: #1d6448;
+  --green-soft: #98c5a6;
+  --ink: #26342c;
+  --muted: #7d857b;
+  --line: #e8ebe4;
+  --surface: #fffefa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  background: #f7f7f1;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 5% 14%, rgb(216 230 211 / 28%), transparent 25rem),
+    #f7f7f1;
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+::selection {
+  background: #d7e9dc;
+  color: #1d533b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+.welcome-art {
+  position: absolute;
+  inset: 0 4% 0 auto;
+  display: grid;
+  width: 31%;
+  place-items: center;
+}
+
+.sun-disc {
+  position: absolute;
+  top: 28px;
+  right: 12%;
+  width: 128px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #f3d9a8, #dca969);
+  opacity: .94;
+  box-shadow: 0 0 0 16px rgb(244 222 180 / 8%), 0 0 0 34px rgb(244 222 180 / 5%);
+}
+
+.art-character {
+  position: relative;
+  z-index: 1;
+  margin-top: 6px;
+  color: rgb(32 76 57 / 73%);
+  font-family: var(--font-display);
+  font-size: 96px;
+  line-height: 1;
+}
+
+.art-caption {
+  position: absolute;
+  right: 72px;
+  bottom: 25px;
+  color: rgb(255 253 245 / 66%);
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: .28em;
+  writing-mode: vertical-rl;
+}
+
+.welcome-seal {
+  position: absolute;
+  right: 27px;
+  bottom: 25px;
+  display: grid;
+  width: 42px;
+  height: 48px;
+  place-content: center;
+  border: 1px solid rgb(239 199 142 / 70%);
+  border-radius: 5px;
+  color: #f0c991;
+  font-family: var(--font-display);
+  font-size: 12px;
+  line-height: 1.35;
+  text-align: center;
+}
+
+@media (max-width: 680px) {
+  .page-shell {
+    width: min(100% - 30px, 520px);
+    padding-top: 18px;
+  }
+
+  .topbar {
+    margin-bottom: 20px;
+  }
+
+  .welcome-card {
+    min-height: 235px;
+    padding: 32px 25px;
+    border-radius: 21px;
+  }
+
+  .welcome-copy {
+    width: 100%;
+  }
+
+  .welcome-art,
+  .welcome-seal {
+    display: none;
+  }
+
+  .today-section,
+  .zodiac-section {
+    margin-top: 31px;
+  }
+
+  .daily-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .info-card {
+    min-height: 184px;
+    padding: 19px;
+  }
+
+  .zodiac-card {
+    grid-template-columns: 1fr;
+  }
+
+  .zodiac-intro,
+  .zodiac-form {
+    padding: 23px;
+  }
+}
+
+@media (max-width: 390px) {
+  .topbar-note {
+    font-size: 11px;
+  }
+
+  .brand-copy small {
+    font-size: 8px;
+  }
+
+  .section-heading h2 {
+    font-size: 20px;
+  }
+
+  .section-heading h2 span {
+    display: block;
+    margin: 2px 0 0;
+  }
+
+  .zodiac-year {
+    padding: 6px 8px;
+    font-size: 10px;
+  }
+
+  .page-footer {
+    gap: 8px;
+    font-size: 10px;
+  }
+}

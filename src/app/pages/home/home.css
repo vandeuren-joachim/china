@@ -1,0 +1,318 @@
+:host {
+  display: block;
+}
+
+.page-shell {
+  width: min(100% - 48px, 1040px);
+  margin: 0 auto;
+  padding: 28px 0 34px;
+}
+
+.topbar,
+.brand,
+.topbar-note,
+.section-heading,
+.card-heading,
+.page-footer {
+  display: flex;
+  align-items: center;
+}
+
+.topbar,
+.section-heading,
+.page-footer {
+  justify-content: space-between;
+}
+
+.topbar {
+  min-height: 52px;
+  margin-bottom: 28px;
+}
+
+.brand {
+  gap: 12px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand-mark,
+.card-icon,
+.zodiac-symbol {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  font-family: var(--font-display);
+}
+
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: var(--green);
+  color: white;
+  font-size: 23px;
+  box-shadow: 0 7px 16px rgb(23 107 78 / 18%);
+}
+
+.brand-copy {
+  display: grid;
+  gap: 2px;
+}
+
+.brand-copy strong {
+  font-family: var(--font-display);
+  font-size: 19px;
+  letter-spacing: .06em;
+}
+
+.brand-copy small {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .15em;
+}
+
+.topbar-note {
+  gap: 9px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e2a04b;
+  box-shadow: 0 0 0 4px rgb(226 160 75 / 14%);
+}
+
+.welcome-card {
+  position: relative;
+  display: flex;
+  min-height: 250px;
+  overflow: hidden;
+  align-items: center;
+  justify-content: space-between;
+  padding: 40px 58px;
+  border-radius: 26px;
+  background:
+    radial-gradient(ellipse at 83% 0%, rgb(91 160 126 / 35%), transparent 36%),
+    linear-gradient(112deg, #173f35 0%, #205b47 60%, #34705a 100%);
+  color: #fffdf5;
+  box-shadow: 0 18px 40px rgb(32 76 57 / 14%);
+}
+
+.welcome-copy {
+  position: relative;
+  z-index: 1;
+  width: 58%;
+  max-width: 580px;
+}
+
+.eyebrow,
+.card-kicker {
+  margin: 0;
+  color: var(--green-soft);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .17em;
+}
+
+.welcome-card .eyebrow {
+  color: #e4c48f;
+}
+
+.welcome-card h1 {
+  margin: 14px 0 10px;
+  font-family: var(--font-display);
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 600;
+  letter-spacing: .03em;
+  line-height: 1.32;
+}
+
+.welcome-card h1 span {
+  color: #e8ca99;
+}
+
+.welcome-description {
+  max-width: 420px;
+  margin: 0;
+  color: rgb(255 253 245 / 76%);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.today-section,
+.zodiac-section {
+  margin-top: 40px;
+}
+
+.section-heading {
+  margin-bottom: 17px;
+}
+
+.section-heading .eyebrow {
+  margin-bottom: 6px;
+  color: var(--green);
+}
+
+.section-heading h2 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 600;
+}
+
+.section-heading h2 span {
+  margin-left: 8px;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .02em;
+}
+
+.section-ornament {
+  color: #c89853;
+  font-size: 25px;
+}
+
+.daily-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.info-card,
+.zodiac-card {
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  background: var(--surface);
+  box-shadow: 0 7px 24px rgb(35 62 47 / 4%);
+}
+
+.info-card {
+  min-height: 205px;
+  padding: 22px 24px 18px;
+}
+
+.card-heading {
+  gap: 12px;
+}
+
+.card-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: #eaf3ec;
+  color: var(--green);
+  font-size: 18px;
+}
+
+.weather-icon {
+  background: #f9f0e2;
+  color: #b9853e;
+}
+
+.card-kicker {
+  margin-bottom: 2px;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.card-heading h3,
+.zodiac-intro h3 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.card-footnote {
+  margin: 13px 0 0;
+  color: #92978d;
+  font-size: 11px;
+}
+
+.zodiac-year {
+  padding: 7px 11px;
+  border: 1px solid #e8dac3;
+  border-radius: 99px;
+  color: #987543;
+  font-family: var(--font-display);
+  font-size: 12px;
+}
+
+.zodiac-card {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  overflow: hidden;
+}
+
+.zodiac-intro {
+  padding: 28px 30px;
+  background: #f5f2e9;
+}
+
+.zodiac-symbol {
+  width: 42px;
+  height: 42px;
+  margin-bottom: 16px;
+  border: 1px solid #d6c6a9;
+  border-radius: 50%;
+  color: #987543;
+  font-size: 20px;
+}
+
+.zodiac-intro h3 {
+  font-size: 19px;
+}
+
+.zodiac-intro p {
+  max-width: 310px;
+  margin: 8px 0 17px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.element-key {
+  display: flex;
+  gap: 7px;
+}
+
+.element-key span {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  place-items: center;
+  border: 1px solid #e1d7c3;
+  border-radius: 50%;
+  color: #8d744f;
+  font-family: var(--font-display);
+  font-size: 12px;
+}
+
+.zodiac-form {
+  align-self: center;
+  padding: 28px 34px;
+}
+
+.page-footer {
+  justify-content: center;
+  gap: 13px;
+  padding: 28px 0 0;
+  color: #858a80;
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: .06em;
+}
+
+.footer-divider {
+  color: #c39b60;
+  font-size: 9px;
+}

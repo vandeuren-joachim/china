@@ -1,0 +1,42 @@
+.weather-reading {
+  margin-top: 14px;
+}
+
+.weather-reading h2 {
+  margin: 0 0 11px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.weather-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px 22px;
+}
+
+.weather-metrics p {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  margin: 0;
+}
+
+.weather-metrics span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.weather-metrics strong {
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.weather-state {
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}

@@ -1,7 +1,7 @@
 @if (weatherData.loading()) {
-  <p>Loading weather...</p>
+  <p class="weather-state">正在查看天气…</p>
 } @else if (weatherData.error(); as error) {
-  <p>
+  <p class="weather-state">
     @if (error.startsWith('Location error')) {
       @switch (error.split(')')[0].split('(')[1]) {
         @case ('2') {
@@ -16,9 +16,13 @@
     }
   </p>
 } @else if (weatherData.weather(); as weather) {
-  <h2>Weather ({{ getWeatherDescription(weather.weather_code) }}):</h2>
-  <h3>Temperature: {{ weather.temperature_2m }} °C</h3>
-  <h3>Humidity: {{ weather.relative_humidity_2m }}%</h3>
+  <div class="weather-reading">
+    <h2>{{ getWeatherDescription(weather.weather_code) }}</h2>
+    <div class="weather-metrics">
+      <p><span>气温</span><strong>{{ weather.temperature_2m }}°C</strong></p>
+      <p><span>湿度</span><strong>{{ weather.relative_humidity_2m }}%</strong></p>
+    </div>
+  </div>
 } @else {
-  <p>Waiting for location...</p>
+  <p class="weather-state">正在等待位置信息…</p>
 }

@@ -1,13 +1,20 @@
-<label for="birthday">Your birthday</label>
-<input #birthday id="birthday" type="date" min="2000-01-01" max="2035-12-31" />
+<div class="birthday-field">
+  <label for="birthday">你的出生日期 <span>YOUR BIRTHDAY</span></label>
+  <input #birthday id="birthday" type="date" min="2000-01-01" max="2035-12-31" />
+</div>
 
-<button type="button" (click)="horoscope.calculate(birthday.value)">Find my zodiac</button>
+<button class="zodiac-button" type="button" (click)="horoscope.calculate(birthday.value)">
+  <span>查看我的生肖</span><span aria-hidden="true">→</span>
+</button>
 
 @if (horoscope.error(); as error) {
-  <p>{{ error }}</p>
+  <p class="horoscope-error" role="alert">{{ error }}</p>
 }
 
 @if (horoscope.result(); as result) {
-  <h2>{{ result.element }} {{ result.animal }}</h2>
-  <p>{{ result.reading }}</p>
+  <div class="horoscope-result">
+    <p class="result-label">YOUR ZODIAC READING</p>
+    <h2>{{ result.element }} <span>{{ result.animal }}</span></h2>
+    <p class="result-reading">{{ result.reading }}</p>
+  </div>
 }

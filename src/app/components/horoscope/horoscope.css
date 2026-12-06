@@ -1,0 +1,107 @@
+.birthday-field {
+  display: grid;
+  gap: 9px;
+}
+
+.birthday-field label {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.birthday-field label span,
+.result-label {
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .14em;
+}
+
+.birthday-field input {
+  width: 100%;
+  min-height: 45px;
+  padding: 0 12px;
+  border: 1px solid #dfe4dc;
+  border-radius: 10px;
+  outline: none;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.birthday-field input:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgb(38 123 88 / 12%);
+}
+
+.zodiac-button {
+  display: flex;
+  width: 100%;
+  min-height: 45px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--green);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background .2s, transform .2s;
+}
+
+.zodiac-button:hover {
+  transform: translateY(-1px);
+  background: var(--green-dark);
+}
+
+.zodiac-button span:last-child {
+  font-size: 18px;
+}
+
+.horoscope-error {
+  margin: 12px 0 0;
+  color: #a44136;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.horoscope-result {
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid #e7dece;
+  border-radius: 12px;
+  background: #fbf8f1;
+}
+
+.result-label {
+  margin: 0 0 7px;
+}
+
+.horoscope-result h2 {
+  margin: 0;
+  color: #9c623f;
+  font-family: var(--font-display);
+  font-size: 21px;
+}
+
+.horoscope-result h2 span {
+  color: var(--ink);
+}
+
+.result-reading {
+  margin: 7px 0 0;
+  color: #676d64;
+  font-size: 12px;
+  line-height: 1.8;
+}
